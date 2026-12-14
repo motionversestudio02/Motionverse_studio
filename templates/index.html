@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MotionVerse Studio creates custom anime-inspired 2D animation, character scenes and visual stories.">
+  <title>MotionVerse Studio — Stories in Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="nav wrap">
+  <a class="brand" href="#"><span class="brand-mark">M</span><span>MotionVerse<span class="muted"> Studio</span></span></a>
+  <nav><a href="#work">What we create</a><a href="#process">Process</a><a class="nav-cta" href="#contact">Start a project <span>↗</span></a></nav>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> INDEPENDENT ANIMATION STUDIO</div>
+    <h1>Your ideas.<br><span>In motion.</span></h1>
+    <p class="lead">Character-led animation and anime-inspired visuals made to bring your story to life.</p>
+    <div class="hero-actions"><a class="button primary" href="#contact">Tell us your idea <span>↗</span></a><a class="text-link" href="#work">Explore our services ↓</a></div>
+    <div class="hero-note"><span class="avatars">✦ ◉ ✧</span> Custom creative projects · Worldwide enquiries</div>
+  </div>
+  <div class="hero-art">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-card">
+      <div class="art-top"><span>MV / CHARACTER STUDY</span><span>001 — CONCEPT</span></div>
+      <div class="character">
+        <div class="hair"></div><div class="head"><div class="ear left"></div><div class="ear right"></div><div class="eye e1"></div><div class="eye e2"></div><div class="nose"></div><div class="mouth"></div></div>
+        <div class="neck"></div><div class="body"></div>
+      </div>
+      <div class="art-bottom"><span>Every character has a story.</span><span>✳</span></div>
+    </div>
+    <div class="floating-tag tag-a">2D CHARACTER ART</div><div class="floating-tag tag-b">STORY • MOTION • FEELING</div>
+  </div>
+</section>
+<section class="ticker"><div>CHARACTER ANIMATION <i>✳</i> ANIME-INSPIRED VISUALS <i>✳</i> SHORT-FORM STORIES <i>✳</i> CUSTOM PROJECTS <i>✳</i></div></section>
+<section class="section wrap" id="work">
+  <div class="section-head"><div><div class="eyebrow">WHAT WE CREATE</div><h2>Small moments.<br><span>Big imagination.</span></h2></div><p>From a character concept to a scene with personality, let's shape an idea into something memorable.</p></div>
+  <div class="service-grid">
+    <article class="service-card"><div class="service-number">01 / DESIGN</div><div class="service-icon">✳</div><h3>Character concepts</h3><p>Original character ideas, expressions, outfits and visual direction.</p><span class="service-arrow">↗</span></article>
+    <article class="service-card featured"><div class="service-number">02 / ANIMATE</div><div class="service-icon">◉</div><h3>2D animation</h3><p>Short animated scenes, character movement and anime-inspired moments.</p><span class="service-arrow">↗</span></article>
+    <article class="service-card"><div class="service-number">03 / STORY</div><div class="service-icon">⌁</div><h3>Story visuals</h3><p>Visual storytelling for creators, musicians, brands and personal projects.</p><span class="service-arrow">↗</span></article>
+  </div>
+</section>
+<section class="process" id="process"><div class="wrap process-inner"><div><div class="eyebrow">HOW IT WORKS</div><h2>From your mind<br>to the <span>screen.</span></h2><p class="process-intro">A simple, collaborative process. Share your idea and we'll discuss the best way to bring it to life.</p></div><div class="steps"><div class="step"><b>01</b><div><h3>Tell us about it</h3><p>Send your idea, references and what you hope to create.</p></div></div><div class="step"><b>02</b><div><h3>Plan the project</h3><p>We'll discuss scope, timing and a quote before work begins.</p></div></div><div class="step"><b>03</b><div><h3>Create together</h3><p>We develop the visuals and share progress along the way.</p></div></div></div></div></section>
+<section class="contact-section wrap" id="contact">
+  <div class="contact-copy"><div class="eyebrow">HAVE AN IDEA?</div><h2>Let's make<br>something <span>move.</span></h2><p>Tell us what you're imagining. Your message goes straight to the MotionVerse project inbox.</p><div class="contact-meta"><span>✳</span> Open for project enquiries worldwide</div></div>
+  <form class="contact-form" id="inquiryForm"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-title"><span>PROJECT ENQUIRY</span><span class="secure">PRIVATE INBOX ↗</span></div>
+    <label>Your name <input name="name" required maxlength="100" placeholder="How should we address you?"></label>
+    <label>Email address <input type="email" name="email" required maxlength="160" placeholder="you@example.com"></label>
+    <label>What do you need?
+      <select name="service" required><option value="">Choose a service</option><option>2D character animation</option><option>Anime-inspired short video</option><option>Character design</option><option>Music visual / animated video</option><option>Other creative project</option></select>
+    </label>
+    <div class="form-row"><label>Estimated budget <select name="budget"><option value="">Not sure yet</option><option>Under $50</option><option>$50–$150</option><option>$150–$500</option><option>$500+</option><option>Let's discuss</option></select></label><label>Timeline <select name="timeline"><option value="">Flexible</option><option>Within a week</option><option>2–4 weeks</option><option>1–2 months</option><option>Not decided</option></select></label></div>
+    <label>Tell us about your idea <textarea name="details" required maxlength="4000" rows="5" placeholder="Describe the character, scene, style, length or anything else we should know..."></textarea></label>
+    <input class="hp" name="company_website" tabindex="-1" autocomplete="off">
+    <button class="button primary submit" type="submit">Send project request <span>↗</span></button>
+    <p class="form-message" id="formMessage" role="status">Your details are only used to respond to your enquiry.</p>
+  </form>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark">M</span><span>MotionVerse<span class="muted"> Studio</span></span></a><span>Independent creative studio · Worldwide</span><a href="#contact">Start a project ↑</a><a class="owner-link" href="/admin">Owner inbox</a></div><div class="wrap copyright">© <span id="year"></span> MotionVerse Studio. All rights reserved.</div></footer>
+<script src="{{ url_for('static', filename='site.js') }}"></script>
+</body></html>
