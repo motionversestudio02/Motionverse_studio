@@ -1,16 +1,17 @@
 import os
 import secrets
-import sqlite3
 import time
 from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
 
 from flask import Flask, abort, flash, jsonify, redirect, render_template, request, session, url_for
-from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.security import check_password_hash
+import psycopg
+from psycopg.rows import dict_row
 
 ROOT = Path(__file__).resolve().parent
-DB_PATH = Path(os.environ.get("DATABASE_PATH", ROOT / "motionverse.db"))
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
@@ -22,15 +23,15 @@ app.config.update(
 )
 
 def db():
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    return connection
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL is not configured. Add your Supabase PostgreSQL connection string in Render Environment Variables.")
+    return psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=15)
 
 def init_db():
     with db() as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS enquiries (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id BIGSERIAL PRIMARY KEY,
                 name TEXT NOT NULL,
                 email TEXT NOT NULL,
                 service TEXT NOT NULL,
@@ -104,7 +105,7 @@ def create_enquiry():
     with db() as conn:
         conn.execute(
             """INSERT INTO enquiries(name,email,service,budget,timeline,details,created_at)
-               VALUES(?,?,?,?,?,?,?)""",
+               VALUES(%s,%s,%s,%s,%s,%s,%s)""",
             (name, email, service, budget, timeline, details,
              datetime.now(timezone.utc).isoformat(timespec="seconds"))
         )
@@ -160,7 +161,7 @@ def mark_read(message_id):
     if not valid_csrf(request.form):
         abort(400)
     with db() as conn:
-        conn.execute("UPDATE enquiries SET is_read=1 WHERE id=?", (message_id,))
+        conn.execute("UPDATE enquiries SET is_read=1 WHERE id=%s", (message_id,))
     return redirect(url_for("admin_inbox"))
 
 @app.post("/admin/messages/<int:message_id>/delete")
@@ -169,7 +170,7 @@ def delete_message(message_id):
     if not valid_csrf(request.form):
         abort(400)
     with db() as conn:
-        conn.execute("DELETE FROM enquiries WHERE id=?", (message_id,))
+        conn.execute("DELETE FROM enquiries WHERE id=%s", (message_id,))
     return redirect(url_for("admin_inbox"))
 
 @app.post("/admin/logout")
@@ -188,3 +189,4 @@ init_db()
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)
+    
